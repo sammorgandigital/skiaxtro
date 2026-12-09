@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skiaxtro Eco Farm · Glamping Tent A · Marathopoli, Greece</title>
+<meta name="description" content="A private canvas bell tent among the olive trees of Skiaxtro Eco Farm, 200 m from the sea in Marathopoli, Messinia. From €70 a night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --canvas:#F5EDE0;
+  --sand:#E9DAC1;
+  --sand-2:#DCC7A4;
+  --olive:#5E6B3B;
+  --olive-d:#2E3820;
+  --terra:#B5532B;
+  --terra-d:#8F3E1F;
+  --gold:#E3A84B;
+  --night:#1C2230;
+  --ink:#2B241C;
+  --muted:#6E6354;
+  --white:#FFFDF9;
+  --r:22px;
+  --shadow:-14px 22px 40px -18px rgba(60,38,14,.45);
+  --shadow-s:-6px 10px 22px -10px rgba(60,38,14,.35);
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --head:'Gloock',Georgia,serif;
+  --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--canvas);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.2vw,3.3rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.eyebrow i{font-size:.9rem}
+.lead{color:var(--muted);font-size:1.08rem;max-width:56ch}
+section{position:relative}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:700;border:0;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
+.btn-terra{background:var(--terra);color:var(--white);box-shadow:0 10px 22px -10px rgba(181,83,43,.8)}
+.btn-terra:hover{background:var(--terra-d);transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(181,83,43,.85)}
+.btn-ghost{background:transparent;border:2px solid currentColor}
+.btn-ghost:hover{background:var(--ink);color:var(--canvas);border-color:var(--ink);transform:translateY(-2px)}
+
+/* ===== NAV ===== */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:1.1rem 0}
+.nav.scrolled{background:rgba(245,237,224,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px -16px rgba(43,36,28,.5);padding:.7rem 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-size:1.45rem}
+.logo span{width:38px;height:38px;border-radius:50%;background:var(--olive);color:var(--canvas);display:grid;place-items:center;font-size:1rem}
+.links{display:flex;gap:2rem;font-weight:600;font-size:.95rem}
+.links a{position:relative;padding:.3rem 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:.7rem 1.25rem;font-size:.93rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--canvas);cursor:pointer}
+.mobile-menu{position:fixed;inset:0;background:var(--olive-d);color:var(--canvas);z-index:60;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem;font-family:var(--head);font-size:2rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu .close{position:absolute;top:1.2rem;right:4vw;width:44px;height:44px;border-radius:50%;border:0;background:var(--canvas);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.mobile-menu a{transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ===== HERO: far / mid / close ===== */
+.hero{min-height:100vh;padding:7.5rem 0 5.5rem;overflow:hidden;display:flex;align-items:center;
+  /* FAR: warm Ionian sky, sun low on the right */
+  background:
+    radial-gradient(circle at 86% 22%,rgba(255,214,140,.95) 0 5%,rgba(255,200,120,.45) 12%,transparent 34%),
+    linear-gradient(180deg,#F3D9B3 0%,#F6E6CC 46%,var(--canvas) 70%);}
+.hero .sea{position:absolute;left:0;right:0;bottom:21%;height:7%;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 30%,#000 62%);background:linear-gradient(180deg,rgba(120,150,150,.35),rgba(120,150,150,0));pointer-events:none}
+.hero .hills{position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 30%,#000 62%)}
+[hidden]{display:none!important}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr 1fr;gap:3rem;align-items:center}
+.hero-text{padding-bottom:0}
+.hero h1{font-size:clamp(2.7rem,6vw,5.2rem);margin:1rem 0 1.2rem}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero .lead{color:#5E5243}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,253,249,.75);border:1px solid rgba(43,36,28,.1);padding:.5rem .9rem;border-radius:999px;font-size:.9rem;font-weight:600}
+.chip i{color:var(--olive)}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.rating{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem}
+.rating i{color:var(--gold)}
+.rating small{color:var(--muted);font-weight:500}
+
+/* MID: arched tent photo */
+.hero-visual{position:relative;height:min(66vh,580px);align-self:center}
+.arch{position:absolute;right:4%;bottom:0;width:78%;height:100%;border-radius:300px 300px 24px 24px;overflow:hidden;box-shadow:var(--shadow);z-index:1}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.06);animation:settle 1.8s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+/* CLOSE: night polaroid in the foreground */
+.polaroid{position:absolute;left:0;bottom:16%;width:42%;background:var(--white);padding:.6rem .6rem 2.4rem;border-radius:6px;transform:rotate(-6deg);box-shadow:var(--shadow);z-index:3;transition:transform .5s var(--ease)}
+.polaroid:hover{transform:rotate(-2deg) translateY(-6px)}
+.polaroid img{aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+.polaroid p{position:absolute;bottom:.55rem;left:0;right:0;text-align:center;font-family:var(--head);font-size:1rem}
+.sun-badge{position:absolute;right:0;top:12%;z-index:3;width:116px;height:116px;border-radius:50%;background:var(--olive-d);color:var(--canvas);display:grid;place-items:center;text-align:center;font-size:.75rem;font-weight:700;letter-spacing:.06em;line-height:1.25;box-shadow:var(--shadow-s)}
+.sun-badge b{display:block;font-family:var(--head);font-weight:400;font-size:1.8rem;letter-spacing:0}
+
+/* GROUND: something to stand on */
+.ground{position:relative;z-index:4;margin-top:-1px;
+  background:linear-gradient(180deg,#B98A5C 0,#A8784C 10px,#8C6038 100%);
+  padding:0 0 2.2rem}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-26px;height:28px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(140,96,56,.0) 0 40%,transparent 41%),
+  linear-gradient(180deg,transparent,rgba(185,138,92,1));}
+.quick{position:relative;top:-46px;background:var(--white);border-radius:var(--r);box-shadow:0 26px 50px -24px rgba(43,36,28,.6);display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:0;padding:.6rem}
+.quick>*{min-width:0}
+.quick label{min-width:0;display:flex;flex-direction:column;gap:.15rem;padding:.55rem 1.2rem;border-right:1px solid #EADFCD;cursor:pointer}
+.quick label span{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.quick label span i{color:var(--terra);margin-right:.35rem}
+.quick input,.quick select{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;border:0;background:transparent;font-weight:600;font-size:1rem;width:100%;outline:none;padding:.15rem 0}
+.quick .btn{margin-left:.6rem;padding:1.05rem 1.6rem}
+.ground-facts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.2rem;color:#F7EBD8;margin-top:-1rem}
+.ground-facts div{display:flex;align-items:center;gap:.75rem;font-weight:600;font-size:.95rem}
+.ground-facts i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#FFE3B0}
+
+/* ===== THE TENT ===== */
+.tent{padding:7rem 0 6rem}
+.tent-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:4.5rem;align-items:center}
+.stack{position:relative;height:560px}
+.stack figure{position:absolute;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow);transition:transform .6s var(--ease),z-index 0s .3s;cursor:zoom-in;background:var(--sand)}
+.stack figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.stack figure:hover img{transform:scale(1.05)}
+.stack .s1{left:0;top:0;width:72%;height:62%;z-index:1}
+.stack .s2{right:0;top:22%;width:52%;height:46%;z-index:2;border:8px solid var(--canvas)}
+.stack .s3{left:10%;bottom:0;width:54%;height:40%;z-index:3;border:8px solid var(--canvas)}
+.stack figure:hover{transform:translateY(-6px)}
+.stack figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(28,34,48,.72);color:#fff;font-size:.78rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;backdrop-filter:blur(4px)}
+.tent-copy h2{margin:.8rem 0 1.2rem}
+.tent-copy p+p{margin-top:1rem}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:2rem 0}
+.spec{display:flex;align-items:center;gap:.8rem;background:var(--white);border-radius:16px;padding:.85rem 1rem;border:1px solid #EFE4D2;transition:transform .35s var(--ease),border-color .35s}
+.spec:hover{transform:translateY(-3px);border-color:var(--sand-2)}
+.spec i{width:40px;height:40px;flex:none;border-radius:12px;background:#EEF0E2;color:var(--olive);display:grid;place-items:center}
+.spec b{display:block;font-size:.95rem;line-height:1.2}
+.spec small{color:var(--muted);font-size:.82rem}
+.inclusions{display:flex;flex-wrap:wrap;gap:.5rem}
+.inclusions span{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:600;padding:.45rem .85rem;border-radius:999px;background:var(--sand)}
+.inclusions i{color:var(--terra-d);font-size:.8rem}
+
+/* ===== THE FARM (spaces explorer) ===== */
+.farm{background:var(--olive-d);color:var(--canvas);padding:6.5rem 0;overflow:hidden}
+.farm .eyebrow{color:var(--gold)}
+.farm .lead{color:#CFD2BF}
+.farm-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.farm-head h2{margin-top:.7rem}
+.explorer{display:grid;grid-template-columns:330px 1fr;gap:2.2rem;align-items:stretch}
+.space-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.space-btn{width:100%;display:flex;align-items:center;gap:.9rem;text-align:left;padding:.85rem 1rem;border-radius:16px;border:1px solid transparent;background:transparent;cursor:pointer;transition:background .35s,border-color .35s,transform .35s var(--ease)}
+.space-btn i{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--gold);transition:background .35s,color .35s}
+.space-btn b{display:block;font-weight:700;font-size:1rem;line-height:1.25}
+.space-btn small{color:#B9BDA6;font-size:.82rem}
+.space-btn:hover{background:rgba(255,255,255,.06);transform:translateX(4px)}
+.space-btn[aria-selected="true"]{background:var(--canvas);color:var(--ink);border-color:var(--canvas)}
+.space-btn[aria-selected="true"] small{color:var(--muted)}
+.space-btn[aria-selected="true"] i{background:var(--terra);color:#fff}
+.viewer{position:relative;border-radius:28px;overflow:hidden;min-height:540px;background:#222a19;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease);cursor:zoom-in}
+.viewer img.on{opacity:1;transform:scale(1)}
+.viewer-cap{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;z-index:2;background:rgba(245,237,224,.95);color:var(--ink);border-radius:18px;padding:1.1rem 1.3rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.viewer-cap h3{font-size:1.5rem}
+.viewer-cap p{font-size:.93rem;color:var(--muted);margin-top:.2rem}
+.viewer-cap .count{font-family:var(--head);font-size:1.1rem;color:var(--terra);white-space:nowrap}
+.fade-swap{animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.farm-foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-top:2.4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.12)}
+.farm-foot p{color:#CFD2BF;max-width:62ch;font-size:.97rem}
+.farm-foot .btn-ghost{color:var(--canvas)}
+.farm-foot .btn-ghost:hover{background:var(--canvas);color:var(--ink);border-color:var(--canvas)}
+
+/* ===== GOOD TO KNOW ===== */
+.know{padding:6.5rem 0 5rem}
+.know-head{text-align:center;max-width:640px;margin:0 auto 3rem}
+.know-head h2{margin:.7rem 0 .9rem}
+.know-head .lead{margin-inline:auto}
+.know-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.know-card{background:var(--white);border-radius:var(--r);padding:1.7rem;border:1px solid #EFE4D2;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.know-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-s)}
+.know-card i{font-size:1.25rem;color:var(--terra);width:50px;height:50px;border-radius:14px;background:#F6E3D7;display:grid;place-items:center;margin-bottom:1rem}
+.know-card h3{font-size:1.3rem;margin-bottom:.4rem}
+.know-card p{color:var(--muted);font-size:.95rem}
+
+/* ===== REVIEWS + HOST ===== */
+.reviews{padding:2rem 0 6.5rem}
+.rev-wrap{display:grid;grid-template-columns:.9fr 1.4fr;gap:3rem;align-items:start}
+.host-card{background:var(--sand);border-radius:28px;padding:2.2rem;position:sticky;top:110px}
+.host-top{display:flex;align-items:center;gap:1rem;margin:1rem 0 1.2rem}
+.host-avatar{width:68px;height:68px;border-radius:50%;background:var(--olive);color:var(--canvas);display:grid;place-items:center;font-family:var(--head);font-size:1.8rem;box-shadow:0 0 0 5px var(--canvas)}
+.host-top h3{font-size:1.6rem}
+.host-top small{color:var(--muted);font-weight:600}
+.host-card p{color:#5E5243;font-size:.96rem}
+.score{display:flex;align-items:center;gap:1.1rem;margin-top:1.6rem;padding-top:1.4rem;border-top:1px dashed rgba(43,36,28,.25)}
+.score b{font-family:var(--head);font-weight:400;font-size:3rem;line-height:1}
+.score .stars{color:var(--gold);letter-spacing:.1em}
+.score small{display:block;color:var(--muted);font-size:.85rem}
+.rev-list{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.rev{background:var(--white);border-radius:var(--r);padding:1.6rem;border:1px solid #EFE4D2;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.rev:hover{transform:translateY(-4px);box-shadow:var(--shadow-s)}
+.rev:nth-child(1){grid-column:1/-1;background:var(--terra);color:var(--white);border:0}
+.rev:nth-child(1) .rev-who small{color:#F3D1C0}
+.rev:nth-child(1) .q{color:#FFD9A0}
+.rev .q{font-size:1.4rem;color:var(--terra);margin-bottom:.5rem}
+.rev p{font-size:1rem}
+.rev:nth-child(1) p{font-family:var(--head);font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.25}
+.rev-who{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem;font-weight:700;font-size:.93rem}
+.rev-who span{width:36px;height:36px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;font-size:.85rem}
+.rev-who small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+
+/* ===== BOOKING ===== */
+.book{padding:6.5rem 0 7rem;background:
+  radial-gradient(circle at 88% 0%,rgba(227,168,75,.35),transparent 40%),var(--night);color:var(--canvas);overflow:hidden}
+.book-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:center}
+.book .eyebrow{color:var(--gold)}
+.book h2{margin:.8rem 0 1rem}
+.book .lead{color:#C4C6CF}
+.book-photo{position:relative;margin-top:2.2rem;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);cursor:zoom-in}
+.book-photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.book-photo:hover img{transform:scale(1.04)}
+.book-photo span{position:absolute;left:1rem;top:1rem;background:rgba(28,34,48,.7);backdrop-filter:blur(4px);padding:.35rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600}
+.policy{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.2rem}
+.policy div{background:rgba(255,255,255,.06);border-radius:14px;padding:.8rem;font-size:.85rem;color:#C4C6CF}
+.policy b{display:block;color:var(--canvas);font-size:1rem}
+.form{background:var(--canvas);color:var(--ink);border-radius:28px;padding:2rem;box-shadow:0 40px 70px -35px rgba(0,0,0,.9);position:relative}
+.form-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.3rem}
+.form-top b{font-family:var(--head);font-weight:400;font-size:2.2rem}
+.form-top b small{font-family:var(--body);font-size:.95rem;color:var(--muted)}
+.form-top span{font-size:.85rem;font-weight:700;color:var(--olive)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{background:var(--white);border:1.5px solid #E5D8C2;border-radius:14px;padding:.8rem .95rem;font-size:.98rem;transition:border-color .3s,box-shadow .3s;width:100%}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 4px rgba(181,83,43,.14)}
+.field textarea{resize:vertical;min-height:84px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--white);border:1.5px solid #E5D8C2;border-radius:14px;padding:.35rem}
+.stepper button{width:40px;height:40px;border-radius:10px;border:0;background:var(--sand);cursor:pointer;transition:background .3s,color .3s}
+.stepper button:hover:not(:disabled){background:var(--terra);color:#fff}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+.stepper output{font-weight:700}
+.hint{font-size:.82rem;color:var(--muted);margin-top:.15rem;min-height:1.2em}
+.hint.warn{color:var(--terra-d);font-weight:600}
+.summary{background:var(--sand);border-radius:16px;padding:1rem 1.1rem;margin:1rem 0;font-size:.93rem}
+.summary div{display:flex;justify-content:space-between;padding:.2rem 0}
+.summary .tot{border-top:1px dashed rgba(43,36,28,.3);margin-top:.4rem;padding-top:.6rem;font-weight:800;font-size:1.02rem}
+.form .btn{width:100%;padding:1.05rem}
+.form-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:.7rem}
+.success{position:absolute;inset:0;background:var(--canvas);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.success.show{opacity:1;visibility:visible}
+.success i{font-size:2.2rem;width:78px;height:78px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;margin-bottom:1.1rem}
+.success h3{font-size:2rem;margin-bottom:.5rem}
+.success p{color:var(--muted);max-width:36ch}
+.success button{margin-top:1.4rem}
+
+/* ===== FOOTER ===== */
+footer{background:#14181F;color:#B8BCC6;padding:4rem 0 1.6rem;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+footer .logo{color:var(--canvas);margin-bottom:1rem}
+footer h4{color:var(--canvas);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+footer li{list-style:none;margin:.55rem 0;display:flex;gap:.7rem;align-items:flex-start;line-height:1.5}
+footer li i{color:var(--gold);width:18px;flex:none;text-align:center;margin-top:.25em}
+footer a:hover{color:var(--gold)}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.08);margin-top:3rem;padding-top:1.4rem;font-size:.85rem}
+
+/* ===== LIGHTBOX ===== */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(14,16,20,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:88vw;max-height:78vh;border-radius:14px;transition:opacity .35s}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem;cursor:pointer;transition:background .3s}
+.lb button:hover{background:var(--terra)}
+.lb .x{top:1.2rem;right:1.2rem}
+.lb .prev{left:1.2rem}
+.lb .next{right:1.2rem}
+.lb-cap{position:absolute;bottom:1.4rem;left:0;right:0;text-align:center;color:#ddd;font-size:.92rem}
+
+/* mobile book bar */
+.mbar{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1024px){
+  .links{display:none}
+  .burger{display:grid;place-items:center}
+  .nav .btn{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:1rem}
+  .hero-text{padding-bottom:0}
+  .hero-visual{height:470px;max-width:640px;width:100%;margin-inline:auto}
+  .quick{grid-template-columns:1fr 1fr 1fr}
+  .quick .btn{grid-column:1/-1;margin:.5rem 0 0}
+  .quick label:nth-child(3){border-right:0}
+  .tent-grid,.book-grid,.rev-wrap{grid-template-columns:1fr;gap:3rem}
+  .stack{max-width:640px;width:100%;margin-inline:auto}
+  .explorer{grid-template-columns:1fr}
+  .space-list{flex-direction:row;overflow-x:auto;gap:.5rem;padding-bottom:.4rem;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .space-list::-webkit-scrollbar{display:none}
+  .space-list li{flex:none;scroll-snap-align:start}
+  .space-btn small{display:none}
+  .space-btn{padding:.55rem .9rem .55rem .55rem;border-color:rgba(255,255,255,.14)}
+  .space-btn:hover{transform:none}
+  .viewer{min-height:460px}
+  .know-grid{grid-template-columns:1fr 1fr}
+  .host-card{position:relative;top:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding-top:6.8rem;padding-bottom:4.5rem}
+  .hero-visual{height:380px}
+  .arch{width:84%;right:0}
+  .polaroid{width:46%;bottom:20%}
+  .hero .sea,.hero .hills{-webkit-mask-image:none;mask-image:none}
+  .hero .sea{bottom:12%}.hero .hills{height:22%}
+  .sun-badge{width:92px;height:92px;font-size:.66rem;top:4%;right:auto;left:4%}
+  .sun-badge b{font-size:1.4rem}
+  .quick{grid-template-columns:1fr 1fr;top:-36px;padding:.5rem;overflow:hidden}
+  .quick label{padding:.6rem .7rem;border-right:0;border-bottom:1px solid #EADFCD}
+  .quick label:nth-child(1){border-right:1px solid #EADFCD}
+  .quick label:nth-child(3){grid-column:1/-1}
+  .quick input,.quick select{font-size:.95rem}
+  .quick input[type=date]{min-height:1.6em}
+  .quick select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232B241C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .2rem center}
+  .quick .btn{width:100%;margin:.5rem 0 0}
+  .ground-facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem .8rem;margin-top:-.6rem}
+  .ground-facts div{font-size:.86rem;line-height:1.3;gap:.6rem}
+  .ground-facts i{width:34px;height:34px;flex:none;font-size:.85rem}
+  .space-list{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:.5rem}
+  .space-btn{padding:.5rem .6rem .5rem .5rem;gap:.6rem;height:100%}
+  .space-btn b{font-size:.88rem}
+  .space-btn i{width:34px;height:34px;border-radius:10px;font-size:.85rem}
+  .tent{padding:5rem 0 4rem}
+  .stack{height:430px}
+  .specs{grid-template-columns:1fr}
+  .farm,.know,.book{padding:4.5rem 0}
+  .viewer{min-height:420px}
+  .viewer-cap{flex-direction:column;align-items:flex-start;gap:.3rem;left:.7rem;right:.7rem;bottom:.7rem;padding:.9rem 1rem}
+  .viewer-cap h3{font-size:1.25rem}
+  .know-grid,.rev-list{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .form{padding:1.4rem}
+  .policy{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .policy div{padding:.7rem .5rem;font-size:.76rem;line-height:1.3;text-align:center}
+  .policy b{font-size:.95rem;margin-bottom:.15rem}
+  .foot-grid{grid-template-columns:1fr}
+  .lb .prev,.lb .next{top:auto;bottom:4.2rem}
+  .mbar{display:flex;position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:45;background:var(--ink);color:var(--canvas);border-radius:999px;padding:.5rem .5rem .5rem 1.3rem;align-items:center;justify-content:space-between;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar b{font-family:var(--head);font-weight:400;font-size:1.3rem}
+  .mbar small{color:#BDB3A3;font-size:.8rem}
+  .mbar .btn{padding:.75rem 1.2rem}
+  footer{padding-bottom:6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Skiaxtro Eco Farm home"><span><i class="fa-solid fa-seedling"></i></span>Skiaxtro</a>
+    <nav class="links" aria-label="Main">
+      <a href="#tent">The Tent</a>
+      <a href="#farm">The Farm</a>
+      <a href="#know">Good to Know</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a href="#book" class="btn btn-terra">Book your stay <i class="fa-solid fa-arrow-right"></i></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<div class="mobile-menu" id="menu" aria-hidden="true">
+  <button class="close" id="menuClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#tent">The Tent</a>
+  <a href="#farm">The Farm</a>
+  <a href="#know">Good to Know</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#book" style="color:var(--gold)">Book your stay</a>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C180 60 300 90 460 70 C640 46 760 100 940 80 C1120 60 1260 40 1440 70 L1440 160 L0 160Z" fill="#C9B58C"/></svg>
+  <div class="sea" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow rv"><i class="fa-solid fa-location-dot"></i> Marathopoli · Messinia · Greece</span>
+      <h1 class="rv d1">Sleep under <em>olive trees</em>, two minutes from the sea.</h1>
+      <p class="lead rv d2">Tent A is a private canvas bell tent on Skiaxtro, a quiet 4.3 acre eco farm in the southwest Peloponnese. Wake to birdsong, walk barefoot to the water, and slow right down.</p>
+      <div class="hero-meta rv d2">
+        <span class="chip"><i class="fa-solid fa-user-group"></i> 2 guests, up to 3</span>
+        <span class="chip"><i class="fa-solid fa-water"></i> 200 m to the sea</span>
+        <span class="chip"><i class="fa-solid fa-moon"></i> 2 night minimum</span>
+      </div>
+      <div class="hero-cta rv d3">
+        <a href="#book" class="btn btn-terra"><i class="fa-regular fa-calendar-check"></i> Request to book</a>
+        <div class="rating"><i class="fa-solid fa-star"></i> 4.9 <small>· 89 Google reviews · Superhost</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- MID -->
+      <div class="arch"><img src="https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-12.jpg" alt="Canvas bell tent with two beds, open to the olive grove" data-lb="11"></div>
+      <!-- CLOSE -->
+      <figure class="polaroid" data-lb="9"><img src="https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-10.jpg" alt="The bell tent glowing at dusk with lanterns inside"><p>evenings, lantern lit</p></figure>
+      <div class="sun-badge">FROM<b>€70</b>PER NIGHT</div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUND (something to stand on) -->
+<div class="ground">
+  <div class="wrap">
+    <form class="quick" id="quick" aria-label="Check dates">
+      <label><span><i class="fa-regular fa-calendar"></i>Check in</span><input type="date" id="qIn" required></label>
+      <label><span><i class="fa-regular fa-calendar"></i>Check out</span><input type="date" id="qOut" required></label>
+      <label><span><i class="fa-solid fa-user"></i>Guests</span>
+        <select id="qGuests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option></select></label>
+      <button class="btn btn-terra" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Check dates</button>
+    </form>
+    <div class="ground-facts">
+      <div><i class="fa-solid fa-tree"></i>4.3 acre eco farm</div>
+      <div><i class="fa-solid fa-person-walking"></i>500 m to the village</div>
+      <div><i class="fa-regular fa-clock"></i><span>Check in 11:00<br>Check out 10:00</span></div>
+      <div><i class="fa-solid fa-square-parking"></i>Free parking</div>
+    </div>
+  </div>
+</div>
+
+<!-- THE TENT -->
+<section class="tent" id="tent">
+  <div class="wrap tent-grid">
+    <div class="stack rv">
+      <figure class="s1" data-lb="13"><img src="https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-14.jpg" alt="Inside the bell tent: beds, woven rugs and cushions" loading="lazy"><figcaption>Inside Tent A</figcaption></figure>
+      <figure class="s2" data-lb="5"><img src="https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-6.jpg" alt="Folded towels and baskets on the tent bed" loading="lazy"><figcaption>Linen &amp; towels ready</figcaption></figure>
+      <figure class="s3" data-lb="10"><img src="https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-11.jpg" alt="Bell tent beside the olive trees in late light" loading="lazy"><figcaption>Your tent, in the grove</figcaption></figure>
+    </div>
+    <div class="tent-copy">
+      <span class="eyebrow rv"><i class="fa-solid fa-campground"></i> Your tent</span>
+      <h2 class="rv d1">One private bell tent, all to yourselves.</h2>
+      <p class="rv d1">A spacious canvas tent placed among the olive and fruit trees. It's simple, natural and quiet, made for rest, reading and doing very little at all.</p>
+      <p class="rv d2">It sleeps two comfortably. A third guest can join on an extra mattress for €20 a night.</p>
+      <div class="specs rv d2">
+        <div class="spec"><i class="fa-solid fa-bed"></i><div><b>Sleeps 2 (+1)</b><small>Extra mattress €20 / night</small></div></div>
+        <div class="spec"><i class="fa-solid fa-ruler-combined"></i><div><b>5 m bell tent</b><small>Private sitting area outside</small></div></div>
+        <div class="spec"><i class="fa-solid fa-shower"></i><div><b>Shared bathrooms</b><small>Hot water, plus outdoor showers</small></div></div>
+        <div class="spec"><i class="fa-solid fa-kitchen-set"></i><div><b>Shared kitchen</b><small>Fridge, gas stove, BBQ</small></div></div>
+      </div>
+      <div class="inclusions rv d3">
+        <span><i class="fa-solid fa-check"></i>Bed linen</span>
+        <span><i class="fa-solid fa-check"></i>Towels</span>
+        <span><i class="fa-solid fa-check"></i>Fan</span>
+        <span><i class="fa-solid fa-check"></i>Hairdryer</span>
+        <span><i class="fa-solid fa-check"></i>Iron</span>
+        <span><i class="fa-solid fa-check"></i>Outdoor furniture</span>
+        <span><i class="fa-solid fa-check"></i>Local food</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FARM -->
+<section class="farm" id="farm">
+  <div class="wrap">
+    <div class="farm-head">
+      <div>
+        <span class="eyebrow rv"><i class="fa-solid fa-leaf"></i> The farm is yours too</span>
+        <h2 class="rv d1">Wander every corner of Skiaxtro.</h2>
+      </div>
+      <p class="lead rv d2">Tent guests share these spaces with a small group of 12 to 15 people at most, so it always stays calm. Pick a space to take a look.</p>
+    </div>
+
+    <div class="explorer rv">
+      <ul class="space-list" role="tablist" id="spaceList" aria-label="Farm spaces"></ul>
+      <div class="viewer" id="viewer">
+        <div class="viewer-cap" id="viewerCap"></div>
+      </div>
+    </div>
+
+    <div class="farm-foot rv">
+      <p><i class="fa-solid fa-spa" style="color:var(--gold);margin-right:.4rem"></i> Gentle yoga, massage or small creative workshops can happen on request. There's no fixed program and everything is optional.</p>
+      <button class="btn btn-ghost" id="openAll"><i class="fa-regular fa-images"></i> See all 14 photos</button>
+    </div>
+  </div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<section class="know" id="know">
+  <div class="wrap">
+    <div class="know-head">
+      <span class="eyebrow rv"><i class="fa-solid fa-circle-info"></i> Good to know</span>
+      <h2 class="rv d1">A quiet retreat, not a busy campsite.</h2>
+      <p class="lead rv d2">A few things to know before you book, so the stay suits you.</p>
+    </div>
+    <div class="know-grid">
+      <div class="know-card rv"><i class="fa-solid fa-feather"></i><h3>Made for quiet</h3><p>A limited number of guests keeps the farm peaceful. Best for couples, friends and anyone who wants to slow down.</p></div>
+      <div class="know-card rv d1"><i class="fa-solid fa-child-reaching"></i><h3>No small children</h3><p>The space is designed for quiet and inner rest, so it isn't suitable for small kids.</p></div>
+      <div class="know-card rv d2"><i class="fa-solid fa-paw"></i><h3>Farm animals live here</h3><p>Dogs and cats share the farm. The dogs stay in their own area. Guests can't bring pets.</p></div>
+      <div class="know-card rv"><i class="fa-solid fa-wifi"></i><h3>Mostly offline</h3><p>Plan on a gentle digital detox. Ask the host about Wi-Fi if you need to stay connected.</p></div>
+      <div class="know-card rv d1"><i class="fa-solid fa-tree"></i><h3>Under the pines</h3><p>The big dining table sits beneath pine trees, so take care if you have allergies.</p></div>
+      <div class="know-card rv d2"><i class="fa-regular fa-clock"></i><h3>Arrive &amp; leave</h3><p>Check in from 11:00, check out by 10:00. Stays are a minimum of 2 nights.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS + HOST -->
+<section class="reviews" id="reviews">
+  <div class="wrap rev-wrap">
+    <aside class="host-card rv">
+      <span class="eyebrow"><i class="fa-solid fa-hand-holding-heart"></i> Your host</span>
+      <div class="host-top">
+        <div class="host-avatar">A</div>
+        <div><h3>Alexandra</h3><small><i class="fa-solid fa-medal" style="color:var(--terra)"></i> Superhost</small></div>
+      </div>
+      <p>Alexandra runs Skiaxtro with her family. The little stone house holds her workshop of handmade Skiaxtro (Scarecrow) creations, and guests often mention her warm welcome.</p>
+      <div class="score">
+        <b>4.9</b>
+        <div><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><small>from 89 Google reviews</small></div>
+      </div>
+    </aside>
+    <div class="rev-list">
+      <article class="rev rv"><div class="q"><i class="fa-solid fa-quote-left"></i></div><p>“Coming to Skiaxtro was the highlight of our trip around Peloponeso.”</p><div class="rev-who"><span>CH</span><div>Cae Hall<small>Google review</small></div></div></article>
+      <article class="rev rv d1"><div class="q"><i class="fa-solid fa-quote-left"></i></div><p>Called the farm “an absolute jewel”, full of olive trees, herbs, hammocks and candles.</p><div class="rev-who"><span>BB</span><div>Beatrice Bighi<small>Google review</small></div></div></article>
+      <article class="rev rv d2"><div class="q"><i class="fa-solid fa-quote-left"></i></div><p>Found the farm very peaceful, with a friendly host and friendly animals.</p><div class="rev-who"><span>EA</span><div>Erkan Avcı<small>Google review</small></div></div></article>
+      <article class="rev rv d1"><div class="q"><i class="fa-solid fa-quote-left"></i></div><p>Praised Alexandra for creating such a welcoming space to retreat to.</p><div class="rev-who"><span>KK</span><div>Konstantina Kosma<small>Google review</small></div></div></article>
+      <article class="rev rv d2"><div class="q"><i class="fa-solid fa-quote-left"></i></div><p>Enjoyed the stay so much they extended it.</p><div class="rev-who"><span>JB</span><div>Janina B.<small>Google review</small></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow rv"><i class="fa-regular fa-calendar-check"></i> Book your stay</span>
+      <h2 class="rv d1">Your table under the trees is set.</h2>
+      <p class="lead rv d2">Send a booking request with your dates. The host replies to confirm availability before anything is paid.</p>
+      <div class="book-photo rv d2" data-lb="12"><img src="https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-13.jpg" alt="Long communal dining table laid out on the farm" loading="lazy"><span><i class="fa-solid fa-utensils"></i> The communal table</span></div>
+      <div class="policy rv d3">
+        <div><b>€70–85</b>per night</div>
+        <div><b>2 nights</b>minimum</div>
+        <div><b>+€20</b>extra guest</div>
+      </div>
+    </div>
+
+    <form class="form rv" id="bookForm" novalidate>
+      <div class="form-top"><b>€70 <small>/ night from</small></b><span><i class="fa-solid fa-star" style="color:var(--gold)"></i> 4.9 · Superhost</span></div>
+      <div class="row">
+        <div class="field"><label for="bIn">Check in</label><input type="date" id="bIn" required></div>
+        <div class="field"><label for="bOut">Check out</label><input type="date" id="bOut" required></div>
+      </div>
+      <p class="hint" id="dateHint">Choose your dates (2 nights minimum).</p>
+      <div class="row">
+        <div class="field">
+          <label>Guests</label>
+          <div class="stepper"><button type="button" id="gMinus" aria-label="Fewer guests"><i class="fa-solid fa-minus"></i></button><output id="gCount" aria-live="polite">2 guests</output><button type="button" id="gPlus" aria-label="More guests"><i class="fa-solid fa-plus"></i></button></div>
+        </div>
+        <div class="field"><label for="bName">Your name</label><input type="text" id="bName" autocomplete="name" required placeholder="Full name"></div>
+        <div class="field full"><label for="bEmail">Email</label><input type="email" id="bEmail" autocomplete="email" required placeholder="you@email.com"></div>
+        <div class="field full"><label for="bMsg">Message <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><textarea id="bMsg" placeholder="Arrival time, questions, interest in yoga or a massage..."></textarea></div>
+      </div>
+      <div class="summary" id="summary">
+        <div><span id="sNights">Select dates to see an estimate</span><span id="sBase"></span></div>
+        <div id="sExtraRow" hidden><span>Extra guest mattress</span><span id="sExtra"></span></div>
+        <div class="tot"><span>Estimated total</span><span id="sTotal">–</span></div>
+      </div>
+      <button class="btn btn-terra" type="submit"><i class="fa-regular fa-paper-plane"></i> Send booking request</button>
+      <p class="form-note"><i class="fa-solid fa-lock"></i> No payment now. Final price confirmed by the host.</p>
+      <div class="success" id="success" role="status">
+        <i class="fa-solid fa-check"></i>
+        <h3>Request sent</h3>
+        <p id="successText">Thank you! Alexandra will get back to you by email to confirm your dates.</p>
+        <button type="button" class="btn btn-ghost" id="again">Make another request</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#top" class="logo"><span><i class="fa-solid fa-seedling"></i></span>Skiaxtro</a>
+      <p>A small eco farm and cocoon retreat among olive trees, 200 m from the Ionian Sea in Marathopoli, Messinia.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><i class="fa-solid fa-campground"></i><a href="#tent">The Tent</a></li>
+        <li><i class="fa-solid fa-leaf"></i><a href="#farm">The Farm</a></li>
+        <li><i class="fa-solid fa-circle-info"></i><a href="#know">Good to Know</a></li>
+        <li><i class="fa-solid fa-star"></i><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Find us</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i><span>Marathopoli, Messinia<br>Peloponnese, Greece</span></li>
+        <li><i class="fa-solid fa-map"></i><a href="https://www.google.com/maps/search/Skiaxtro+Marathopoli" target="_blank" rel="noopener">Open in Google Maps</a></li>
+        <li><i class="fa-regular fa-clock"></i><span>Check in 11:00 · Check out 10:00</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Skiaxtro Eco Farm. All rights reserved.</p>
+</footer>
+
+<!-- mobile booking bar -->
+<div class="mbar" id="mbar"><div><b>€70</b> <small>/ night from</small></div><a href="#book" class="btn btn-terra">Book now</a></div>
+
+<!-- lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lbX" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="prev" id="lbP" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lbImg" alt="">
+  <button class="next" id="lbN" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script>
+/* ======= SET THE HOST'S EMAIL HERE to receive requests by email ======= */
+const HOST_EMAIL = '';
+
+const IMG = n => `https://media.campsaround.com/media/uploads/2022/02/glamping-eco-farm-book-${n}.jpg`;
+const PHOTOS = [
+  {n:1,c:'Picnic table and tent at sunset'},
+  {n:2,c:'Hammock bed under the stars'},
+  {n:3,c:'Shaded lounge under the canopy'},
+  {n:4,c:'Dining table in front of the tents'},
+  {n:5,c:'Garden seating corner'},
+  {n:6,c:'Towels and baskets inside the tent'},
+  {n:7,c:'Bathroom in the stone house'},
+  {n:8,c:'The yoga deck'},
+  {n:9,c:'Shared outdoor kitchen'},
+  {n:10,c:'Tent glowing at dusk'},
+  {n:11,c:'Bell tent among the olive trees'},
+  {n:12,c:'Tent A, open to the grove'},
+  {n:13,c:'The long communal table'},
+  {n:14,c:'Inside the bell tent'}
+];
+
+/* farm spaces */
+const SPACES = [
+  {icon:'fa-kitchen-set',t:'Open kitchen',s:'Cook with fridge, stove & BBQ',d:'A shared outdoor kitchen with fridge, gas stove, barbecue and everything you need to cook.',p:9},
+  {icon:'fa-couch',t:'Shaded lounge',s:'Cushions under the canopy',d:'A handmade living room under a shade canopy, with colourful cushions and armchairs.',p:3},
+  {icon:'fa-utensils',t:'Dining table',s:'Meals with the tents in view',d:'A long table laid out in front of the tents for slow breakfasts and dinners.',p:4},
+  {icon:'fa-spa',t:'Yoga deck',s:'72 m² wooden deck',d:'A 72 m² wooden deck for gentle yoga, stretching, or simply lying in the sun.',p:8},
+  {icon:'fa-moon',t:'Hammock bed',s:'Sleep out under the stars',d:'A netted bed among the trees, perfect for an afternoon nap or a night under the stars.',p:2},
+  {icon:'fa-seedling',t:'Garden corners',s:'Seats tucked under trees',d:'Quiet sitting spots across the farm, beside olive and fruit trees and a herb garden.',p:5},
+  {icon:'fa-sun',t:'Sunset table',s:'Golden hour by the tent',d:'A picnic table under the olive trees that catches the evening light.',p:1},
+  {icon:'fa-shower',t:'Bathrooms',s:'Hot water & outdoor showers',d:'Clean bathrooms with hot water in the stone house, plus two outdoor showers.',p:7}
+];
+
+const $ = s => document.querySelector(s);
+const list = $('#spaceList'), viewer = $('#viewer'), cap = $('#viewerCap');
+SPACES.forEach((sp,i)=>{
+  list.insertAdjacentHTML('beforeend',`<li><button class="space-btn" role="tab" aria-selected="${i===0}" data-i="${i}"><i class="fa-solid ${sp.icon}"></i><span><b>${sp.t}</b><small>${sp.s}</small></span></button></li>`);
+  const im = document.createElement('img');
+  im.src = IMG(sp.p); im.alt = sp.t; im.loading = i? 'lazy':'eager';
+  im.dataset.lb = PHOTOS.findIndex(p=>p.n===sp.p);
+  if(i===0) im.classList.add('on');
+  viewer.insertBefore(im, cap);
+});
+const vImgs = viewer.querySelectorAll('img');
+function showSpace(i){
+  list.querySelectorAll('.space-btn').forEach((b,j)=>b.setAttribute('aria-selected', j===i));
+  vImgs.forEach((im,j)=>im.classList.toggle('on', j===i));
+  const sp = SPACES[i];
+  cap.innerHTML = `<div class="fade-swap"><h3>${sp.t}</h3><p>${sp.d}</p></div><span class="count">${String(i+1).padStart(2,'0')} / ${String(SPACES.length).padStart(2,'0')}</span>`;
+}
+showSpace(0);
+list.addEventListener('click', e=>{
+  const b = e.target.closest('.space-btn'); if(!b) return;
+  showSpace(+b.dataset.i);
+  b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+});
+list.addEventListener('keydown', e=>{
+  if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  const cur = +document.activeElement.dataset.i || 0;
+  const nx = (cur + (e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1) + SPACES.length) % SPACES.length;
+  const b = list.querySelectorAll('.space-btn')[nx]; b.focus(); showSpace(nx);
+});
+
+/* lightbox */
+const lb=$('#lb'), lbImg=$('#lbImg'), lbCap=$('#lbCap'); let li=0, lastFocus;
+function openLb(i){ li=i; lastFocus=document.activeElement; setLb(); lb.classList.add('open'); document.body.style.overflow='hidden'; $('#lbX').focus(); }
+function setLb(){ lbImg.style.opacity=0; setTimeout(()=>{ lbImg.src=IMG(PHOTOS[li].n); lbImg.alt=PHOTOS[li].c; lbCap.textContent=`${PHOTOS[li].c} · ${li+1} of ${PHOTOS.length}`; lbImg.onload=()=>lbImg.style.opacity=1; },150); }
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; lastFocus&&lastFocus.focus(); }
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-lb]');
+  if(t && !lb.contains(t)) openLb(+t.dataset.lb);
+});
+$('#openAll').onclick = ()=>openLb(0);
+$('#lbX').onclick = closeLb;
+$('#lbP').onclick = ()=>{ li=(li-1+PHOTOS.length)%PHOTOS.length; setLb(); };
+$('#lbN').onclick = ()=>{ li=(li+1)%PHOTOS.length; setLb(); };
+lb.addEventListener('click', e=>{ if(e.target===lb) closeLb(); });
+document.addEventListener('keydown', e=>{
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLb();
+  if(e.key==='ArrowRight') $('#lbN').click();
+  if(e.key==='ArrowLeft') $('#lbP').click();
+});
+let tx=0; lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) (d<0?$('#lbN'):$('#lbP')).click();});
+
+/* nav + menu */
+const nav=$('#nav'), mbar=$('#mbar'), bookSec=$('#book');
+function onScroll(){
+  nav.classList.toggle('scrolled', scrollY>40);
+  const r = bookSec.getBoundingClientRect();
+  mbar.classList.toggle('show', scrollY>500 && !(r.top<innerHeight && r.bottom>0));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const menu=$('#menu'), burger=$('#burger');
+const setMenu = o=>{ menu.classList.toggle('open',o); menu.setAttribute('aria-hidden',!o); burger.setAttribute('aria-expanded',o); document.body.style.overflow=o?'hidden':''; };
+burger.onclick=()=>setMenu(true); $('#menuClose').onclick=()=>setMenu(false);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+/* reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* dates */
+const fmt = d => d.toISOString().slice(0,10);
+const today = new Date(); today.setHours(12);
+const addDays=(d,n)=>{const x=new Date(d); x.setDate(x.getDate()+n); return x;};
+['#qIn','#bIn'].forEach(s=>$(s).min=fmt(today));
+['#qOut','#bOut'].forEach(s=>$(s).min=fmt(addDays(today,2)));
+function linkDates(inp,out){
+  inp.addEventListener('change',()=>{
+    if(!inp.value) return;
+    const minOut = fmt(addDays(new Date(inp.value+'T12:00'),2));
+    out.min = minOut;
+    if(!out.value || out.value<minOut) out.value = minOut;
+    calc();
+  });
+  out.addEventListener('change',calc);
+}
+linkDates($('#qIn'),$('#qOut')); linkDates($('#bIn'),$('#bOut'));
+
+/* guests */
+let guests=2;
+function setGuests(n){
+  guests=Math.min(3,Math.max(1,n));
+  $('#gCount').textContent = guests+(guests===1?' guest':' guests');
+  $('#gMinus').disabled = guests===1; $('#gPlus').disabled = guests===3;
+  calc();
+}
+$('#gMinus').onclick=()=>setGuests(guests-1);
+$('#gPlus').onclick=()=>setGuests(guests+1);
+
+/* estimate */
+const LOW=70, HIGH=85, EXTRA=20;
+const eur = n => '€'+n.toLocaleString('en');
+function nights(){
+  const a=$('#bIn').value, b=$('#bOut').value; if(!a||!b) return 0;
+  return Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+}
+function calc(){
+  const n=nights(), hint=$('#dateHint');
+  if(!n){ $('#sNights').textContent='Select dates to see an estimate'; $('#sBase').textContent=''; $('#sTotal').textContent='–'; $('#sExtraRow').hidden=true; hint.className='hint'; hint.textContent='Choose your dates (2 nights minimum).'; return; }
+  if(n<2){ hint.className='hint warn'; hint.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i> Minimum stay is 2 nights.'; }
+  else { hint.className='hint'; hint.innerHTML='<i class="fa-solid fa-circle-check" style="color:var(--olive)"></i> '+n+' nights selected.'; }
+  $('#sNights').textContent = `${n} night${n>1?'s':''} × €${LOW}–${HIGH}`;
+  $('#sBase').textContent = `${eur(n*LOW)}–${eur(n*HIGH)}`;
+  const ex = guests===3 ? n*EXTRA : 0;
+  $('#sExtraRow').hidden = !ex; $('#sExtra').textContent = eur(ex);
+  $('#sTotal').textContent = `${eur(n*LOW+ex)}–${eur(n*HIGH+ex)}`;
+}
+setGuests(2);
+
+/* quick bar -> booking form */
+$('#quick').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('#qIn').value) $('#bIn').value=$('#qIn').value;
+  if($('#qOut').value) $('#bOut').value=$('#qOut').value;
+  if($('#bIn').value) $('#bOut').min = fmt(addDays(new Date($('#bIn').value+'T12:00'),2));
+  setGuests(+$('#qGuests').value);
+  bookSec.scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>$('#bName').focus({preventScroll:true}),700);
+});
+
+/* submit */
+$('#bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target, n=nights();
+  let bad=null;
+  [['#bIn'],['#bOut'],['#bName'],['#bEmail']].forEach(([s])=>{ const el=$(s); const ok=el.checkValidity()&&el.value.trim(); el.style.borderColor=ok?'':'var(--terra)'; if(!ok&&!bad) bad=el; });
+  if(bad){ bad.focus(); return; }
+  if(n<2){ $('#bOut').focus(); return; }
+  const name=$('#bName').value.trim();
+  const body = `Booking request: Skiaxtro Tent A\n\nName: ${name}\nEmail: ${$('#bEmail').value}\nCheck in: ${$('#bIn').value}\nCheck out: ${$('#bOut').value} (${n} nights)\nGuests: ${guests}\nEstimate: ${$('#sTotal').textContent}\n\n${$('#bMsg').value}`;
+  if(HOST_EMAIL) location.href=`mailto:${HOST_EMAIL}?subject=${encodeURIComponent('Booking request: Tent A, '+$('#bIn').value)}&body=${encodeURIComponent(body)}`;
+  $('#successText').textContent = `Thank you, ${name.split(' ')[0]}! Your request for ${n} nights from ${new Date($('#bIn').value+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})} is on its way. You'll hear back by email to confirm.`;
+  $('#success').classList.add('show');
+});
+$('#again').onclick=()=>{ $('#bookForm').reset(); setGuests(2); calc(); $('#success').classList.remove('show'); };
+
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
